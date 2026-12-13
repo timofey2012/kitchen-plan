@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0b0b0d;
+      }
+      body {
+        font-family: "Montserrat", sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="45.45"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="video-wrap" style="position: absolute; inset: 0; overflow: hidden; will-change: transform">
+        <video
+          id="a-roll"
+          class="clip"
+          src="IMG_2864.mp4"
+          playsinline
+          data-has-audio="true"
+          data-start="0"
+          data-duration="40.85"
+          data-track-index="0"
+          style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"
+        ></video>
+      </div>
+
+      <div
+        id="hud"
+        data-composition-id="hud"
+        data-composition-src="compositions/hud.html"
+        data-start="0"
+        data-duration="40.85"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="captions"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="40.85"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="endcard"
+        data-composition-id="endcard"
+        data-composition-src="compositions/endcard.html"
+        data-start="40.85"
+        data-duration="4.6"
+        data-track-index="3"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Blooper beat: punch in, shake on the swear, settle back.
+      tl.to("#video-wrap", { scale: 1.07, duration: 0.3, ease: "power3.out" }, 8.98);
+      tl.to("#video-wrap", { x: -9, duration: 0.06, ease: "none" }, 9.32);
+      tl.to("#video-wrap", { x: 8, duration: 0.07, ease: "none" }, 9.4);
+      tl.to("#video-wrap", { x: -5, duration: 0.08, ease: "none" }, 9.5);
+      tl.to("#video-wrap", { x: 3, duration: 0.08, ease: "none" }, 9.6);
+      tl.to("#video-wrap", { x: 0, duration: 0.14, ease: "power2.out" }, 9.7);
+      tl.to("#video-wrap", { scale: 1, duration: 0.45, ease: "power2.inOut" }, 10.18);
+
+      // Reassurance line: a short push that lands, then releases.
+      tl.to("#video-wrap", { scale: 1.045, duration: 0.45, ease: "power2.out" }, 17.95);
+      tl.to("#video-wrap", { scale: 1, duration: 0.55, ease: "power2.inOut" }, 19.2);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

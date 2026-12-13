@@ -1,0 +1,51 @@
+<!doctype html>
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Montserrat", sans-serif;
+    }
+    .card {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.06);
+    }
+  </style>
+
+  <div id="root" data-composition-id="charts" data-width="1080" data-height="1920">
+    <div id="c-sleep" class="clip card" data-start="19.95" data-duration="1.70" data-track-index="0">
+      <img id="i-sleep" src="assets/chart-report.png" alt="" />
+    </div>
+
+    <div id="c-mood" class="clip card" data-start="21.65" data-duration="3.40" data-track-index="0">
+      <img id="i-mood" src="assets/chart-mood.png" alt="" />
+    </div>
+
+    <div id="c-report" class="clip card" data-start="53.10" data-duration="3.55" data-track-index="0">
+      <img id="i-report" src="assets/chart-report.png" alt="" />
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // slow drift on every insert so a still card feels filmed
+    tl.fromTo("#i-sleep", { scale: 1.07 }, { scale: 1.0, duration: 1.7, ease: "none" }, 19.95);
+    tl.fromTo("#i-mood", { scale: 1.07 }, { scale: 1.0, duration: 3.4, ease: "none" }, 21.65);
+    tl.fromTo("#i-report", { scale: 1.08 }, { scale: 1.0, duration: 3.55, ease: "none" }, 53.1);
+
+    tl.fromTo("#c-sleep", { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power1.out" }, 19.95);
+    tl.fromTo("#c-mood", { opacity: 0 }, { opacity: 1, duration: 0.14, ease: "power1.out" }, 21.65);
+    tl.fromTo("#c-report", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power1.out" }, 53.1);
+
+    window.__timelines["charts"] = tl;
+  </script>
+</template>

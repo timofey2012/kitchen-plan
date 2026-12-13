@@ -1,0 +1,81 @@
+﻿<!doctype html>
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Montserrat", sans-serif;
+    }
+    #bar {
+      position: absolute;
+      left: 132px;
+      top: 300px;
+      width: 780px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    }
+    #fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #ffc061;
+      box-shadow: 0 0 16px rgba(255, 192, 97, 0.55);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+    #badge-now {
+      position: absolute;
+      left: 132px;
+      top: 328px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: rgba(6, 6, 9, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+    #badge-now .inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    #badge-now .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffc061;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hud" data-width="1080" data-height="1920">
+    <div id="bar" class="clip" data-start="0" data-duration="70.6" data-track-index="0">
+      <div id="fill"></div>
+    </div>
+    <div id="badge-now" class="clip" data-start="0.4" data-duration="70.2" data-track-index="1">
+      <span class="inner"><span class="dot"></span>дневник настроения</span>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: 70.2, ease: "none" }, 0.4);
+
+    tl.fromTo("#badge-now .inner", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.4);
+    tl.to("#badge-now .inner", { opacity: 0, duration: 0.2, ease: "power2.in" }, 70.4);
+
+    window.__timelines["hud"] = tl;
+  </script>
+</template>

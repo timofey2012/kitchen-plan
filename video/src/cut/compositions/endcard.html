@@ -1,0 +1,113 @@
+﻿<!doctype html>
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Montserrat", sans-serif;
+      background: #0b0b0d;
+    }
+    #glow {
+      position: absolute;
+      left: 50%;
+      bottom: -300px;
+      width: 1400px;
+      height: 1000px;
+      margin-left: -700px;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(255, 164, 66, 0.28) 0%, rgba(255, 140, 40, 0) 72%);
+    }
+    #grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 96px;
+      opacity: 0.55;
+    }
+    #box {
+      position: absolute;
+      left: 140px;
+      right: 212px;
+      top: 700px;
+      text-align: center;
+    }
+    #eyebrow {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #ffc061;
+      margin-bottom: 40px;
+    }
+    .mask {
+      overflow: hidden;
+      display: block;
+    }
+    .big {
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+    #rule {
+      width: 0;
+      height: 8px;
+      margin: 44px auto 0;
+      border-radius: 999px;
+      background: #ffc061;
+    }
+    #sub {
+      margin-top: 40px;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.74);
+    }
+    #note {
+      position: absolute;
+      left: 140px;
+      right: 212px;
+      bottom: 620px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="grid"></div>
+    <div id="glow"></div>
+
+    <div id="box" class="clip" data-start="0" data-duration="3.7" data-track-index="0" data-layout-allow-safe-zone data-layout-allow-overflow>
+      <div id="eyebrow">дневник настроения</div>
+      <div class="mask" data-layout-allow-overflow><div class="big" id="l1">Сон</div></div>
+      <div class="mask" data-layout-allow-overflow><div class="big" id="l2">Энергия</div></div>
+      <div class="mask" data-layout-allow-overflow><div class="big" id="l3">Настроение</div></div>
+      <div id="rule"></div>
+      <div id="sub">бот в Telegram — ссылка на экране</div>
+    </div>
+
+    <div id="note" class="clip" data-start="0" data-duration="3.7" data-track-index="0" data-layout-allow-safe-zone>
+      данные, которые нужны психотерапевту
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#eyebrow", { opacity: 0, filter: "blur(8px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power4.out" }, 0.08);
+
+    tl.fromTo("#l1", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, 0.18);
+    tl.fromTo("#l2", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, 0.28);
+    tl.fromTo("#l3", { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "power4.out" }, 0.38);
+
+    tl.to("#rule", { width: 220, duration: 0.4, ease: "power3.out" }, 0.78);
+    tl.fromTo("#sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.95);
+    tl.fromTo("#note", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.35);
+
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

@@ -1,0 +1,119 @@
+<!doctype html>
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Montserrat", sans-serif;
+      background: #0b0b0d;
+    }
+    #ec-glow {
+      position: absolute;
+      left: 50%;
+      bottom: -320px;
+      width: 1500px;
+      height: 1100px;
+      margin-left: -750px;
+      background: radial-gradient(50% 50% at 50% 50%, rgba(255, 164, 66, 0.32) 0%, rgba(255, 140, 40, 0) 70%);
+    }
+    #ec-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 100% 96px;
+      opacity: 0.5;
+    }
+    #ec-box {
+      position: absolute;
+      left: 140px;
+      right: 212px;
+      top: 700px;
+      text-align: center;
+    }
+    #ec-eyebrow {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #ffc061;
+      margin-bottom: 42px;
+    }
+    .mask {
+      overflow: hidden;
+      display: block;
+    }
+    .big {
+      font-size: 148px;
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+    .dot {
+      color: #ffc061;
+    }
+    #ec-rule {
+      width: 0;
+      height: 8px;
+      margin: 46px auto 0;
+      border-radius: 999px;
+      background: #ffc061;
+    }
+    #ec-sub {
+      margin-top: 44px;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.72);
+    }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-grid"></div>
+    <div id="ec-glow"></div>
+
+    <div id="ec-box" class="clip" data-start="0" data-duration="4.6" data-track-index="0" data-layout-allow-safe-zone>
+      <div id="ec-eyebrow">Психическое здоровье</div>
+      <div class="mask" data-layout-allow-overflow><div class="big" id="ec-line-1">Это</div></div>
+      <div class="mask" data-layout-allow-overflow><div class="big" id="ec-line-2">Важно<span class="dot">.</span></div></div>
+      <div id="ec-rule"></div>
+      <div id="ec-sub">сохраните видео — вдруг пригодится</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#ec-eyebrow",
+      { opacity: 0, filter: "blur(8px)", y: 10 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power4.out" },
+      0.08,
+    );
+
+    tl.fromTo(
+      "#ec-line-1",
+      { yPercent: 108 },
+      { yPercent: 0, duration: 0.52, ease: "power4.out" },
+      0.2,
+    );
+    tl.fromTo(
+      "#ec-line-2",
+      { yPercent: 108 },
+      { yPercent: 0, duration: 0.52, ease: "power4.out" },
+      0.32,
+    );
+
+    tl.to("#ec-rule", { width: 240, duration: 0.42, ease: "power3.out" }, 0.86);
+
+    tl.fromTo(
+      "#ec-sub",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" },
+      1.0,
+    );
+
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>
